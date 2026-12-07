@@ -1,3 +1,6 @@
+# samsonholdings
+Official website for Samson Holdings Pvt Ltd. Developed using next.js
+
 # Samson Holdings (Pvt) Ltd. & Glezol E-Store
 
 Next.js (App Router + TypeScript + Tailwind CSS) digital presence website for **Samson Holdings (Pvt) Ltd.** (`/`), featuring a linked **Glezol** e-commerce storefront (`/glezol`) with instant WhatsApp ordering.
