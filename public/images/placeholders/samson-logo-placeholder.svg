@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="60" viewBox="0 0 240 60" fill="none">
+  <rect x="2" y="2" width="56" height="56" rx="16" fill="url(#g1)" stroke="rgba(255,255,255,0.35)" stroke-width="2"/>
+  <path d="M18 39L30 19L42 39H34L30 32L26 39H18Z" fill="#09090b"/>
+  <text x="72" y="28" fill="#ffffff" font-family="system-ui, sans-serif" font-weight="800" font-size="18" letter-spacing="1">SAMSON</text>
+  <text x="72" y="45" fill="#a1a1aa" font-family="monospace" font-weight="600" font-size="10" letter-spacing="2">LOGO PLACEHOLDER</text>
+  <defs><linearGradient id="g1" x1="0" y1="0" x2="60" y2="60"><stop stop-color="#22d3ee"/><stop offset="0.5" stop-color="#a855f7"/><stop offset="1" stop-color="#f97316"/></linearGradient></defs>
+</svg>

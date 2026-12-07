@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="520" viewBox="0 0 800 520" fill="none">
+    <rect width="800" height="520" rx="28" fill="#09090b"/>
+    <circle cx="220" cy="180" r="180" fill="#ec4899" fill-opacity="0.22"/>
+    <circle cx="580" cy="340" r="200" fill="#f59e0b" fill-opacity="0.18"/>
+    <rect x="28" y="28" width="744" height="464" rx="22" stroke="rgba(255,255,255,0.14)" stroke-dasharray="8 8"/>
+    <text x="400" y="245" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-weight="800" font-size="30" letter-spacing="2">SCREEN PRINTING</text>
+    <text x="400" y="285" text-anchor="middle" fill="#a1a1aa" font-family="monospace" font-size="15">IMAGE PLACEHOLDER (800 x 520)</text>
+  </svg>

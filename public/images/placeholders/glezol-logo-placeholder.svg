@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="60" viewBox="0 0 220 60" fill="none">
+  <rect x="2" y="2" width="56" height="56" rx="16" fill="url(#gg)" />
+  <circle cx="30" cy="28" r="12" fill="#ffffff" fill-opacity="0.9"/>
+  <circle cx="38" cy="19" r="4" fill="#a3e635"/>
+  <text x="70" y="30" fill="#ffffff" font-family="system-ui, sans-serif" font-weight="900" font-size="22" letter-spacing="1.5">GLEZOL</text>
+  <text x="70" y="46" fill="#67e8f9" font-family="monospace" font-size="10" letter-spacing="1.5">LOGO PLACEHOLDER</text>
+  <defs><linearGradient id="gg" x1="0" y1="0" x2="60" y2="60"><stop stop-color="#06b6d4"/><stop offset="1" stop-color="#84cc16"/></linearGradient></defs>
+</svg>

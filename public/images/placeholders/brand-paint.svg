@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="64" viewBox="0 0 180 64" fill="none">
+    <rect x="1" y="1" width="178" height="62" rx="14" fill="rgba(255,255,255,0.03)" stroke="#fb923c" stroke-opacity="0.4" stroke-dasharray="4 4"/>
+    <circle cx="28" cy="32" r="12" fill="#fb923c" fill-opacity="0.22" stroke="#fb923c"/>
+    <text x="50" y="31" fill="#ffffff" font-family="system-ui, sans-serif" font-weight="800" font-size="14" letter-spacing="1.2">COATINGS</text>
+    <text x="50" y="46" fill="#94a3b8" font-family="monospace" font-size="9">LOGO PLACEHOLDER</text>
+  </svg>
