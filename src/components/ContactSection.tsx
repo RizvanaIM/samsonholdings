@@ -96,8 +96,7 @@ export default function ContactSection({
             </h2>
           </div>
           <p className="max-w-md text-sm text-slate-600">
-            Send us an email message for wholesale Glezol orders, printing
-            chemicals, coatings, or custom digital print projects.
+            Send us an email message for wholesale Glezol orders, coatings, or Samson IT inquiries.
           </p>
         </div>
       </Reveal>
@@ -115,7 +114,7 @@ export default function ContactSection({
                 {SITE_CONFIG.companyName}
               </h3>
               <p className="mt-1 text-xs text-slate-300">
-                Manufacturing &amp; Importing • Kegalle District, Sri Lanka
+                Manufacturers • Kegalle District, Sri Lanka
               </p>
 
               <div className="mt-7 space-y-5 text-sm">

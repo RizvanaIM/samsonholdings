@@ -7,8 +7,6 @@ import {
   CheckCircle2,
   Droplets,
   Paintbrush,
-  FlaskConical,
-  Printer,
   Cpu,
   X,
 } from "lucide-react";
@@ -23,9 +21,7 @@ interface SectorsSectionProps {
 const SECTOR_ICONS: Record<string, React.ReactNode> = {
   detergents: <Droplets className="h-5 w-5 text-[#C89B3C]" />,
   paint: <Paintbrush className="h-5 w-5 text-[#0B1F4B]" />,
-  "printing-chemicals": <FlaskConical className="h-5 w-5 text-[#0B1F4B]" />,
-  "screen-printing": <Printer className="h-5 w-5 text-[#0B1F4B]" />,
-  "digital-solutions": <Cpu className="h-5 w-5 text-[#0B1F4B]" />,
+  "samson-it": <Cpu className="h-5 w-5 text-[#0B1F4B]" />,
 };
 
 export default function SectorsSection({
@@ -54,32 +50,26 @@ export default function SectorsSection({
               Our Core Business Divisions
             </span>
             <h2 className="font-display mt-2 text-3xl font-extrabold tracking-tight text-[#0B1F4B] sm:text-5xl">
-              FIVE COMMERCIAL{" "}
+              THREE MAIN{" "}
               <span className="text-[#C89B3C]">SECTORS.</span>
             </h2>
           </div>
           <p className="max-w-md text-sm leading-relaxed text-slate-600">
             Select{" "}
-            <strong className="text-[#0B1F4B]">Detergents (Glezol)</strong> to
+            <strong className="text-[#0B1F4B]">Glezol</strong> to
             browse our live 2026 Price List and WhatsApp E-Store, or inquire
             directly across any industrial division.
           </p>
         </div>
       </Reveal>
 
-      {/* Bento Grid */}
-      <div className="mt-12 grid gap-6 md:grid-cols-6">
+      {/* Three equal sector cards */}
+      <div className="mt-12 grid gap-6 md:grid-cols-3">
         {SECTORS.map((sector, idx) => {
-          const isFeatured = idx === 0;
-          const colSpan =
-            idx === 0
-              ? "md:col-span-6 lg:col-span-4"
-              : idx === 1
-                ? "md:col-span-6 lg:col-span-2"
-                : "md:col-span-3 lg:col-span-2";
+          const isFeatured = false;
 
           return (
-            <Reveal key={sector.id} delayMs={idx * 70} className={colSpan}>
+            <Reveal key={sector.id} delayMs={idx * 70}>
               <TiltCard
                 className={`group flex h-full flex-col justify-between p-6 transition-all duration-300 ${
                   isFeatured

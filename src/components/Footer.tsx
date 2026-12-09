@@ -33,7 +33,7 @@ export default function Footer({ mode = "samson" }: FooterProps) {
             <p className="mt-5 max-w-md text-sm leading-relaxed text-slate-300">
               {mode === "glezol"
                 ? "Glezol Detergents is the flagship household, institutional, and automotive cleaning line manufactured and marketed by Samson Holdings (Pvt) Ltd., Mawanella, Sri Lanka."
-                : "Sri Lankan manufacturing & importing leader rooted in offset and large-format fabric printing since the mid-1990s — serving homes and industries across Paint, Glezol Detergents, Printing Chemicals, Screen Printing, and Digital Solutions."}
+                : "Sri Lankan manufacturer and service provider serving homes and businesses across Glezol Detergents, Paint & Coatings, and Samson IT."}
             </p>
 
             {/* Social Links */}
@@ -86,7 +86,7 @@ export default function Footer({ mode = "samson" }: FooterProps) {
                   href="/#sectors"
                   className="transition hover:text-[#E8C56E]"
                 >
-                  Our 5 Sectors
+                  Our 3 Sectors
                 </Link>
               </li>
               <li>

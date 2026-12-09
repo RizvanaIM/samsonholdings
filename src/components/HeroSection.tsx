@@ -30,17 +30,17 @@ export default function HeroSection() {
               <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#C89B3C]" />
             </span>
             <span className="font-mono tracking-wide uppercase">
-              Est. Mid-1990s • Mawanella, Sri Lanka
+              Est. Mid-1990s • Sri Lanka
             </span>
           </div>
 
           {/* Commercial Display Headline */}
           <h1 className="font-display mt-6 text-4xl leading-[1.08] font-extrabold tracking-tight text-[#0B1F4B] sm:text-5xl lg:text-6xl">
-            MANUFACTURING &amp;{" "}
+            MANUFACTURERS OF &amp;{" "}
             <span className="animate-gradient-text bg-gradient-to-r from-[#0B1F4B] via-[#C89B3C] to-[#0B1F4B] bg-clip-text text-transparent">
-              IMPORTING EXCELLENCE
+              HOUSEHOLD & INDUSTRIAL
             </span>{" "}
-            FOR SRI LANKA.
+            DETERGENTS.
           </h1>
 
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
@@ -48,14 +48,14 @@ export default function HeroSection() {
             <strong className="text-[#0B1F4B]">
               Samson Holdings (Pvt) Ltd.
             </strong>{" "}
-            delivers commercial-grade quality across Paints,{" "}
+            delivers commercial-grade quality across Paint &amp; Coatings,{" "}
             <Link
               href="/glezol"
               className="font-bold text-[#0B1F4B] underline decoration-[#C89B3C] decoration-2 underline-offset-4 transition hover:text-[#C89B3C]"
             >
               Glezol Detergents
             </Link>
-            , Printing Chemicals, Screen Printing, and Digital Solutions.
+            , and Samson IT.
           </p>
 
           {/* Dual Commercial CTA Row */}
@@ -92,7 +92,7 @@ export default function HeroSection() {
               {SITE_CONFIG.contact.mobileSecondaryDisplay}
             </a>
             <span className="inline-flex items-center gap-2">
-              <ShieldCheck className="h-4 w-4 text-[#0B1F4B]" />5 Core
+              <ShieldCheck className="h-4 w-4 text-[#0B1F4B]" />3 Main
               Commercial Sectors
             </span>
           </div>
@@ -148,7 +148,7 @@ export default function HeroSection() {
                       : "border border-slate-200 bg-slate-50 text-slate-700 hover:border-[#C89B3C]/60 hover:bg-white"
                   }`}
                 >
-                  {sector.title.replace("Detergents (Glezol)", "Glezol")}
+                  {sector.title}
                 </button>
               ))}
             </div>

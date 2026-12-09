@@ -27,9 +27,8 @@ export default function WhyChooseUs() {
             <span className="text-[#C89B3C]">TRUSTED ISLANDWIDE.</span>
           </h2>
           <p className="mt-4 text-sm leading-relaxed text-slate-600 sm:text-base">
-            What began in the mid-1990s in offset and large-format fabric
-            printing has grown into a dependable Sri Lankan manufacturing and
-            importing partner for homes, institutions, and industries.
+            Building on decades of experience, Samson Holdings continues to deliver quality-driven manufacturing solutions 
+            that serve homes, businesses, institutions, and industries across Sri Lanka.
           </p>
         </div>
       </Reveal>
@@ -105,8 +104,8 @@ export default function WhyChooseUs() {
               </h3>
               <p className="mt-1.5 max-w-2xl text-sm text-slate-300">
                 Secure consistent monthly stock of Glezol 4L/10L detergents,
-                automotive care products, industrial printing chemicals, or
-                large-format prints with direct Mawanella dispatch.
+                paint and coatings, or reliable Samson IT support through our
+                Mawanella team.
               </p>
             </div>
             <a

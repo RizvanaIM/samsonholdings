@@ -67,7 +67,7 @@ export const GLEZOL_PRODUCTS: GlezolProduct[] = [
     description:
       "Gentle, effective, and moisturising anti-bacterial hand wash enriched with Strawberry & Chamomile fragrance. Safe for daily family, office, and hospitality use.",
     image: "/images/glezol/hand-wash.jpg",
-    variants: [{ size: "4 L", priceLKR: 950, sku: "GLZ-HW-4L" }],
+    variants: [{ size: "4 L", priceLKR: 1450, sku: "GLZ-HW-4L" }],
   },
   {
     id: "dish-wash",
@@ -80,7 +80,7 @@ export const GLEZOL_PRODUCTS: GlezolProduct[] = [
     description:
       "Specially formulated to remove stubborn cooking grease and oil effortlessly while remaining pH-balanced and gentle on hands.",
     image: "/images/glezol/dish-wash.jpg",
-    variants: [{ size: "4 L", priceLKR: 900, sku: "GLZ-DW-4L" }],
+    variants: [{ size: "4 L", priceLKR: 1380, sku: "GLZ-DW-4L" }],
   },
   {
     id: "washing-liquid",
@@ -93,7 +93,7 @@ export const GLEZOL_PRODUCTS: GlezolProduct[] = [
     description:
       "Removes dried-on stains, reveals vibrant colours, and restores radiant whites with a refreshing Sri Lankan Araliya fragrance.",
     image: "/images/glezol/washing-liquid.jpg",
-    variants: [{ size: "4 L", priceLKR: 1350, sku: "GLZ-WL-4L" }],
+    variants: [{ size: "4 L", priceLKR: 1750, sku: "GLZ-WL-4L" }],
   },
   {
     id: "fabric-softener",
@@ -132,7 +132,7 @@ export const GLEZOL_PRODUCTS: GlezolProduct[] = [
       "Formulated for ceramic and porcelain tiles—lifts grout haze, water deposits, and daily grime while leaving a clean floral scent.",
     // Note: Using uploaded Floor Cleaner bottle visual; swap if separate Tile Cleaner photo is added.
     image: "/images/glezol/floor-cleaner.jpg",
-    variants: [{ size: "4 L", priceLKR: 950, sku: "GLZ-TC-4L" }],
+    variants: [{ size: "4 L", priceLKR: 1550, sku: "GLZ-TC-4L" }],
   },
   {
     id: "hard-floor-cleaner",

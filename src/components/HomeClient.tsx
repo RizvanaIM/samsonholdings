@@ -11,7 +11,7 @@ import ContactSection from "./ContactSection";
 import Footer from "./Footer";
 
 export default function HomeClient() {
-  const [selectedSector, setSelectedSector] = useState("Detergents (Glezol)");
+  const [selectedSector, setSelectedSector] = useState("Glezol");
 
   return (
     <div className="relative min-h-screen overflow-x-hidden bg-white text-[#0B1F4B]">

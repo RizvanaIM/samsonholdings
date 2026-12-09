@@ -23,8 +23,8 @@ export const SITE_CONFIG = {
     phoneHref: "tel:+94354545845",
 
     // Glezol & Sales Hotlines from Price List
-    mobilePrimaryDisplay: "077 939 7007",
-    mobilePrimaryHref: "tel:+94779397007",
+    mobilePrimaryDisplay: "0757 288 266",
+    mobilePrimaryHref: "tel:+94757288266",
     mobileSecondaryDisplay: "0717 288 288",
     mobileSecondaryHref: "tel:+94717288288",
 
@@ -32,10 +32,10 @@ export const SITE_CONFIG = {
 
     // Official WhatsApp number (international format without '+' or spaces)
     // Using 077 939 7007 -> "94779397007". Change to "94717288288" if preferred.
-    whatsappNumber: "94779397007",
+    whatsappNumber: "94757288266",
 
     hours: [
-      { days: "Monday – Friday", time: "8:00 AM – 5:00 PM" },
+      { days: "Monday – Thursday", time: "8:00 AM – 5:00 PM" },
       { days: "Saturday", time: "8:00 AM – 2:00 PM" },
       { days: "Sunday & Poya Days", time: "Closed" },
     ],
@@ -88,34 +88,28 @@ export const BRAND_LOGOS: BrandLogoItem[] = [
     category: "Architectural & Industrial Paint",
     logoImage: "/images/placeholders/brand-paint.svg", // PLACEHOLDER: Replace with "/images/brands/samson-coatings.png"
   },
+  // {
+  //   id: "samson-screen",
+  //   name: "SAMSON SCREENLAB",
+  //   category: "Screen & Large-Format Fabric Print",
+  //   logoImage: "/images/placeholders/brand-screen.svg", // PLACEHOLDER: Replace with "/images/brands/samson-screen.png"
+  // },
   {
-    id: "samson-chem",
-    name: "SAMSON CHEMPRO",
-    category: "Printing Chemicals",
-    logoImage: "/images/placeholders/brand-chem.svg", // PLACEHOLDER: Replace with "/images/brands/samson-chem.png"
+    id: "samson-it",
+    name: "SAMSON IT",
+    category: "IT, Software & Technology",
+    logoImage: "/images/placeholders/brand-digital.svg", // PLACEHOLDER: Replace with "/images/brands/samson-it.png"
   },
-  {
-    id: "samson-screen",
-    name: "SAMSON SCREENLAB",
-    category: "Screen & Large-Format Fabric Print",
-    logoImage: "/images/placeholders/brand-screen.svg", // PLACEHOLDER: Replace with "/images/brands/samson-screen.png"
-  },
-  {
-    id: "samson-digital",
-    name: "SAMSON DIGITAL",
-    category: "Digital Print & Solutions",
-    logoImage: "/images/placeholders/brand-digital.svg", // PLACEHOLDER: Replace with "/images/brands/samson-digital.png"
-  },
-  {
-    id: "partner-1",
-    name: "IMPORT PARTNER 01",
-    category: "Global Raw Materials",
-    logoImage: "/images/placeholders/brand-partner.svg", // PLACEHOLDER: Replace with partner brand logo
-  },
+  // {
+  //   id: "partner-1",
+  //   name: "IMPORT PARTNER 01",
+  //   category: "Global Raw Materials",
+  //   logoImage: "/images/placeholders/brand-partner.svg", // PLACEHOLDER: Replace with partner brand logo
+  // },
 ];
 
 // ============================================================================
-// OUR 5 CORE SECTORS DATA
+// OUR 3 CORE SECTORS DATA
 // ============================================================================
 export interface SectorItem {
   id: string;
@@ -134,7 +128,7 @@ export const SECTORS: SectorItem[] = [
   {
     id: "detergents",
     slug: "glezol",
-    title: "Detergents (Glezol)",
+    title: "Glezol",
     shortTag: "FLAGSHIP CONSUMER & AUTO BRAND",
     headline:
       "Commercial-grade household, institutional, and automotive cleaning solutions.",
@@ -167,55 +161,21 @@ export const SECTORS: SectorItem[] = [
     ctaLabel: "Request Paint Catalog",
   },
   {
-    id: "printing-chemicals",
-    slug: "printing-chemicals",
-    title: "Printing Chemicals",
-    shortTag: "SECTOR 03 • INDUSTRIAL CHEM",
+    id: "samson-it",
+    slug: "samson-it",
+    title: "Samson IT",
+    shortTag: "SECTOR 03 • TECHNOLOGY",
     headline:
-      "Precision imported & formulated chemicals for offset and textile presses.",
+      "Reliable IT solutions, software support, and digital business systems.",
     description:
-      "Backed by our mid-1990s printing roots, we supply consistent fountain solutions, press wash solvents, textile binders, thickeners, and curing agents.",
+      "Samson IT delivers practical technology solutions for businesses, including website and software development, IT support, networking, and digital workflow improvements.",
     highlights: [
-      "Offset Press Solvents & Additives",
-      "Textile Pigment Binders & Fixers",
-      "Batch-Tested Industrial Consistency",
+      "Website & Software Development",
+      "IT Support & Networking",
+      "Digital Systems & Brand Technology",
     ],
-    imagePlaceholder: "/images/placeholders/sector-chemicals.svg", // PLACEHOLDER: Replace with "/images/sectors/printing-chemicals.jpg"
-    ctaLabel: "Inquire Bulk Supply",
-  },
-  {
-    id: "screen-printing",
-    slug: "screen-printing",
-    title: "Screen Printing",
-    shortTag: "SECTOR 04 • FABRIC & APPAREL",
-    headline:
-      "Where Samson began—precision offset & large-format fabric printing.",
-    description:
-      "Three decades of expertise in apparel graphics, large-format textile printing, plastisol & water-based inks, screens, and high-volume commercial runs.",
-    highlights: [
-      "Large-Format Fabric Printing",
-      "Apparel & Export-Grade Print Runs",
-      "Inks, Mesh & Emulsion Supplies",
-    ],
-    imagePlaceholder: "/images/placeholders/sector-screen.svg", // PLACEHOLDER: Replace with "/images/sectors/screen-printing.jpg"
-    ctaLabel: "Book Print Consultation",
-  },
-  {
-    id: "digital-solutions",
-    slug: "digital-solutions",
-    title: "Digital Solutions",
-    shortTag: "SECTOR 05 • MODERN TECH",
-    headline:
-      "Modern digital wide-format graphics, commercial signage & brand systems.",
-    description:
-      "Bridging traditional print craftsmanship with high-resolution digital wide-format output, corporate signage, packaging design, and commercial digital presence.",
-    highlights: [
-      "Wide-Format Digital Print & Vinyl",
-      "Corporate Signage & Packaging",
-      "Digital Branding & Workflow Tech",
-    ],
-    imagePlaceholder: "/images/placeholders/sector-digital.svg", // PLACEHOLDER: Replace with "/images/sectors/digital-solutions.jpg"
-    ctaLabel: "Start Digital Project",
+    imagePlaceholder: "/images/placeholders/sector-digital.svg", // PLACEHOLDER: Replace with "/images/sectors/samson-it.jpg"
+    ctaLabel: "Start an IT Project",
   },
 ];
 
@@ -230,9 +190,9 @@ export const WHY_CHOOSE_METRICS = [
     sublabel: "Established mid-1990s in Mawanella",
   },
   {
-    value: 5,
+    value: 3,
     suffix: "",
-    label: "Core Sectors",
+    label: "Main Sectors",
     sublabel: "Manufacturing, Importing & Print Tech",
   },
   {
@@ -252,9 +212,9 @@ export const WHY_CHOOSE_METRICS = [
 export const WHY_CHOOSE_PILLARS = [
   {
     number: "01",
-    title: "Mid-1990s Roots, Commercial Precision",
+    title: "Decades of Experience, Built on Trust",
     description:
-      "Originating in offset and large-format fabric printing, we bring over three decades of industrial discipline to every product batch we manufacture and import.",
+      "Established in the mid-1990s, Samson Holdings has grown through decades of experience, a commitment to quality, and a dedication to delivering dependable manufacturing solutions for homes, institutions, and industries.",
     tag: "PROVEN HERITAGE",
   },
   {

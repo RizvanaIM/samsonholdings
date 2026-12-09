@@ -4,7 +4,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Samson Holdings (Pvt) Ltd. | Manufacturing & Importing — Sri Lanka",
   description:
-    "Samson Holdings (Pvt) Ltd. in Mawanella, Kegalle District. Sri Lankan manufacturer & importer of Paint, Glezol Detergents, Printing Chemicals, Screen Printing, and Digital Solutions since the mid-1990s.",
+    "Samson Holdings (Pvt) Ltd. in Mawanella, Kegalle District. Sri Lankan provider of Glezol Detergents, Paint & Coatings, and Samson IT.",
 };
 
 export default function RootLayout({
