@@ -21,6 +21,9 @@ import {
   Phone,
 } from "lucide-react";
 import InteractiveBackground from "./InteractiveBackground";
+import Scroll3DScene from "./Scroll3DScene";
+import Bottle3DShowcase from "./Bottle3DShowcase";
+import AnimatedMascot from "./AnimatedMascot";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
 import TiltCard from "./TiltCard";
@@ -57,6 +60,7 @@ const GLEZOL_PERKS = [
 export default function GlezolStore() {
   const [activeCategory, setActiveCategory] = useState<GlezolCategory>("All");
   const [searchQuery, setSearchQuery] = useState("");
+  const [heroShowcaseIdx, setHeroShowcaseIdx] = useState(0);
 
   const [selectedVariantIdx, setSelectedVariantIdx] = useState<
     Record<string, number>
@@ -70,6 +74,7 @@ export default function GlezolStore() {
   const [customerName, setCustomerName] = useState("");
   const [deliveryInfo, setDeliveryInfo] = useState("");
   const [specialOfferNote, setSpecialOfferNote] = useState("");
+  const [bottleOpen, setBottleOpen] = useState(false);
 
   const filteredProducts = useMemo(() => {
     return GLEZOL_PRODUCTS.filter((p) => {
@@ -225,6 +230,7 @@ export default function GlezolStore() {
   return (
     <div className="relative min-h-screen overflow-x-hidden bg-white text-[#0B1F4B]">
       <InteractiveBackground variant="glezol" />
+      <Scroll3DScene variant="glezol" />
       <Navbar
         mode="glezol"
         cartCount={totalBagCount}
@@ -314,51 +320,140 @@ export default function GlezolStore() {
               </div>
             </div>
 
-            {/* Right Uploaded Hero Lineup Card */}
+            {/* Right Interactive 3D Real-Product Stage */}
             <div className="lg:col-span-5">
-              <TiltCard
-                className="commercial-card border-2 border-[#C89B3C]/60 bg-white p-4 shadow-xl sm:p-5"
-                glowColor="rgba(200, 155, 60, 0.22)"
-              >
-                <div className="relative z-20 flex items-center justify-between pb-3">
-                  <img
-                    src={SITE_CONFIG.glezolLogoPath}
-                    alt="Glezol Detergents"
-                    className="h-9 w-auto object-contain"
-                  />
-                  <span className="rounded-full bg-[#0B1F4B] px-3 py-1 font-mono text-[10px] font-bold text-[#E8C56E]">
-                    FULL 2026 RANGE
-                  </span>
-                </div>
+              {(() => {
+                const heroFeatured = [
+                  {
+                    productId: "combo-hand-dish",
+                    title: "Home Kitchen Duo (4L + 4L)",
+                    price: "Rs. 1,850.00",
+                    tag: "BESTSELLER COMBO",
+                    image: "/images/glezol/combo-hand-dish.jpg",
+                  },
+                  {
+                    productId: "washing-liquid",
+                    title: "Turbo Washing Liquid 4L",
+                    price: "Rs. 1,350.00",
+                    tag: "ARALIYA ULTRA CLEAN",
+                    image: "/images/glezol/washing-liquid.jpg",
+                  },
+                  {
+                    productId: "hand-wash",
+                    title: "Hand Wash 4L",
+                    price: "Rs. 950.00",
+                    tag: "STRAWBERRY & CHAMOMILE",
+                    image: "/images/glezol/hand-wash.jpg",
+                  },
+                  {
+                    productId: "dish-wash",
+                    title: "Dish Wash Liquid 4L",
+                    price: "Rs. 900.00",
+                    tag: "LEMON CONCENTRATE",
+                    image: "/images/glezol/dish-wash.jpg",
+                  },
+                  {
+                    productId: "pinol",
+                    title: "Glezol Pinol 4L",
+                    price: "Rs. 900.00",
+                    tag: "PINE DISINFECTANT",
+                    image: "/images/glezol/pinol.jpg",
+                  },
+                  {
+                    productId: "clorex",
+                    title: "Glezol Clorex 4L",
+                    price: "Rs. 900.00",
+                    tag: "GERMICIDAL BLEACH",
+                    image: "/images/glezol/clorex.jpg",
+                  },
+                ];
+                const currentHeroItem =
+                  heroFeatured[heroShowcaseIdx] ?? heroFeatured[0];
+                const matchedCatalogProduct = GLEZOL_PRODUCTS.find(
+                  (p) => p.id === currentHeroItem.productId
+                );
 
-                <div className="relative z-20 overflow-hidden rounded-xl border border-slate-200">
-                  <img
-                    src="/images/glezol/hero-lineup.jpg"
-                    alt="Glezol Detergents Full Product Lineup"
-                    className="h-64 w-full object-cover transition-transform duration-500 hover:scale-105 sm:h-72"
-                  />
-                </div>
-
-                <div className="relative z-20 mt-4 flex items-center justify-between gap-3">
-                  <div>
-                    <p className="font-display text-base font-bold text-[#0B1F4B]">
-                      Home, Laundry &amp; Auto Care
-                    </p>
-                    <p className="text-xs text-slate-500">
-                      Call {SITE_CONFIG.contact.mobilePrimaryDisplay} /{" "}
-                      {SITE_CONFIG.contact.mobileSecondaryDisplay}
-                    </p>
-                  </div>
-                  <a
-                    href={wholesaleWhatsAppUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="shrink-0 rounded-full bg-emerald-600 px-4 py-2 text-xs font-bold text-white transition hover:bg-emerald-700"
+                return (
+                  <TiltCard
+                    className="commercial-card border-2 border-[#C89B3C]/65 bg-gradient-to-br from-white via-slate-50 to-[#FBF7EC] p-5 shadow-2xl shadow-[#0B1F4B]/15"
+                    glowColor="rgba(200, 155, 60, 0.24)"
                   >
-                    WhatsApp Order
-                  </a>
-                </div>
-              </TiltCard>
+                    <div className="relative z-20 flex items-center justify-between pb-3">
+                      <img
+                        src={SITE_CONFIG.glezolLogoPath}
+                        alt="Glezol Detergents"
+                        className="h-9 w-auto object-contain"
+                      />
+                      <span className="rounded-full bg-[#0B1F4B] px-3 py-1 font-mono text-[10px] font-bold text-[#E8C56E]">
+                        {currentHeroItem.tag}
+                      </span>
+                    </div>
+
+                    {/* Levitating Real Product Stage */}
+                    <div className="relative z-20 flex h-64 items-center justify-center overflow-hidden rounded-2xl border border-[#0B1F4B]/10 bg-white sm:h-72">
+                      <div
+                        aria-hidden="true"
+                        className="animate-hero-orbit pointer-events-none absolute h-56 w-56 rounded-full border border-dashed border-[#C89B3C]/50"
+                      />
+                      <div className="animate-hero-levitate relative z-10 flex h-full w-full items-center justify-center p-4">
+                        <img
+                          src={currentHeroItem.image}
+                          alt={currentHeroItem.title}
+                          className="max-h-full max-w-full rounded-xl object-contain drop-shadow-[0_16px_22px_rgba(11,31,75,0.22)] transition-all duration-500"
+                        />
+                      </div>
+
+                      <div className="absolute top-3 right-3 z-20 rounded-full bg-[#0B1F4B] px-3 py-1 font-mono text-xs font-extrabold text-[#E8C56E] shadow-md ring-1 ring-[#C89B3C]">
+                        {currentHeroItem.price}
+                      </div>
+                    </div>
+
+                    {/* Thumbnail Strip of Real Bottles */}
+                    <div className="relative z-20 mt-3.5 grid grid-cols-6 gap-1.5">
+                      {heroFeatured.map((item, idx) => (
+                        <button
+                          key={item.productId}
+                          type="button"
+                          onClick={() => setHeroShowcaseIdx(idx)}
+                          className={`overflow-hidden rounded-lg border bg-white p-1 transition-all ${
+                            idx === heroShowcaseIdx
+                              ? "scale-105 border-[#C89B3C] ring-2 ring-[#C89B3C]/40"
+                              : "border-slate-200 opacity-75 hover:opacity-100"
+                          }`}
+                        >
+                          <img
+                            src={item.image}
+                            alt={item.title}
+                            className="h-10 w-full object-contain"
+                          />
+                        </button>
+                      ))}
+                    </div>
+
+                    {/* Active Item Action Footer */}
+                    <div className="relative z-20 mt-4 flex items-center justify-between gap-3 border-t border-slate-200 pt-3.5">
+                      <div className="min-w-0">
+                        <p className="font-display truncate text-sm font-extrabold text-[#0B1F4B]">
+                          {currentHeroItem.title}
+                        </p>
+                        <p className="text-[11px] text-slate-500">
+                          Tap any bottle above to preview
+                        </p>
+                      </div>
+                      {matchedCatalogProduct && (
+                        <button
+                          type="button"
+                          onClick={() => handleAddToCart(matchedCatalogProduct)}
+                          className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#0B1F4B] px-4 py-2 text-xs font-bold text-[#E8C56E] shadow-sm transition hover:bg-[#133273]"
+                        >
+                          <ShoppingBag className="h-3.5 w-3.5" />
+                          <span>Add to Bag</span>
+                        </button>
+                      )}
+                    </div>
+                  </TiltCard>
+                );
+              })()}
             </div>
           </div>
         </section>
@@ -377,6 +472,9 @@ export default function GlezolStore() {
             ))}
           </div>
         </div>
+
+        {/* Interactive 3D Bottle Opening Experience */}
+        <Bottle3DShowcase compact onBottleOpenChange={setBottleOpen} />
 
         {/* ================================================================
             E-COMMERCE PRODUCT CATALOG
@@ -782,6 +880,7 @@ export default function GlezolStore() {
       </main>
 
       <Footer mode="glezol" />
+      <AnimatedMascot mode="glezol" bottleOpen={bottleOpen} />
 
       {/* ==================================================================
           FLOATING BAG BUTTON

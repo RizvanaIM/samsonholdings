@@ -139,6 +139,27 @@ body {
   animation: gradient-pan 6s ease infinite;
 }
 
+@keyframes hero-copy-enter {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-copy-enter {
+  animation: hero-copy-enter 850ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-copy-enter {
+    animation: none;
+  }
+}
+
 /* Elevated white commercial card */
 .commercial-card {
   background: rgba(255, 255, 255, 0.9);
@@ -146,6 +167,133 @@ body {
   box-shadow: 0 10px 30px -12px rgba(11, 31, 75, 0.08);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
+}
+
+/* ==========================================================================
+   ANIMATED 3D-SHADED MASCOT CHARACTER KEYFRAMES
+   ========================================================================== */
+@keyframes mascot-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes mascot-wave {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  20% {
+    transform: rotate(-22deg);
+  }
+  40% {
+    transform: rotate(10deg);
+  }
+  60% {
+    transform: rotate(-18deg);
+  }
+  80% {
+    transform: rotate(6deg);
+  }
+}
+
+@keyframes mascot-blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.08);
+  }
+}
+
+@keyframes mascot-bubble {
+  0% {
+    transform: translateY(0px) scale(0.7);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateY(-22px) scale(1.15);
+    opacity: 0;
+  }
+}
+
+.animate-mascot-float {
+  animation: mascot-float 3.4s ease-in-out infinite;
+}
+
+.animate-mascot-wave {
+  transform-origin: 35px 86px;
+  animation: mascot-wave 2.8s ease-in-out infinite;
+}
+
+.animate-mascot-blink {
+  transform-origin: center;
+  animation: mascot-blink 4.2s ease-in-out infinite;
+}
+
+.animate-mascot-bubble-1 {
+  animation: mascot-bubble 2.4s ease-out infinite;
+}
+
+.animate-mascot-bubble-2 {
+  animation: mascot-bubble 2.4s ease-out 1.1s infinite;
+}
+
+/* ==========================================================================
+   3D HERO REAL-PRODUCT SHOWCASE ANIMATIONS
+   ========================================================================== */
+@keyframes hero-levitate {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes hero-orbit-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes shine-sweep {
+  0% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  45%,
+  100% {
+    transform: translateX(220%) skewX(-20deg);
+  }
+}
+
+.animate-hero-levitate {
+  animation: hero-levitate 4.4s ease-in-out infinite;
+}
+
+.animate-hero-levitate-delayed {
+  animation: hero-levitate 5.2s ease-in-out 0.9s infinite;
+}
+
+.animate-hero-orbit {
+  animation: hero-orbit-slow 24s linear infinite;
+}
+
+.animate-shine-sweep {
+  animation: shine-sweep 4.5s ease-in-out infinite;
 }
 
 /* Custom sleek scrollbar */
