@@ -21,8 +21,8 @@ import {
   Phone,
 } from "lucide-react";
 import InteractiveBackground from "./InteractiveBackground";
-import Scroll3DScene from "./Scroll3DScene";
-import Bottle3DShowcase from "./Bottle3DShowcase";
+import ScrollProductParallax from "./ScrollProductParallax";
+import CrossingRibbons from "./CrossingRibbons";
 import AnimatedMascot from "./AnimatedMascot";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
@@ -74,7 +74,6 @@ export default function GlezolStore() {
   const [customerName, setCustomerName] = useState("");
   const [deliveryInfo, setDeliveryInfo] = useState("");
   const [specialOfferNote, setSpecialOfferNote] = useState("");
-  const [bottleOpen, setBottleOpen] = useState(false);
 
   const filteredProducts = useMemo(() => {
     return GLEZOL_PRODUCTS.filter((p) => {
@@ -230,7 +229,7 @@ export default function GlezolStore() {
   return (
     <div className="relative min-h-screen overflow-x-hidden bg-white text-[#0B1F4B]">
       <InteractiveBackground variant="glezol" />
-      <Scroll3DScene variant="glezol" />
+      <ScrollProductParallax />
       <Navbar
         mode="glezol"
         cartCount={totalBagCount}
@@ -458,6 +457,9 @@ export default function GlezolStore() {
           </div>
         </section>
 
+        {/* Crossing Scroll-Scrubbed Navy & Gold Ribbons */}
+        <CrossingRibbons />
+
         {/* Navy & Gold Marquee Strip */}
         <div className="marquee-wrapper overflow-hidden border-y border-[#C89B3C]/50 bg-[#0B1F4B] py-3.5 text-white">
           <div className="animate-marquee flex items-center gap-8">
@@ -472,9 +474,6 @@ export default function GlezolStore() {
             ))}
           </div>
         </div>
-
-        {/* Interactive 3D Bottle Opening Experience */}
-        <Bottle3DShowcase compact onBottleOpenChange={setBottleOpen} />
 
         {/* ================================================================
             E-COMMERCE PRODUCT CATALOG
@@ -880,7 +879,7 @@ export default function GlezolStore() {
       </main>
 
       <Footer mode="glezol" />
-      <AnimatedMascot mode="glezol" bottleOpen={bottleOpen} />
+      <AnimatedMascot mode="glezol" />
 
       {/* ==================================================================
           FLOATING BAG BUTTON

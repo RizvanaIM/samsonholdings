@@ -10,6 +10,8 @@ import {
   ArrowLeft,
   Sparkles,
   Phone,
+  MapPin,
+  Mail,
 } from "lucide-react";
 import { SITE_CONFIG } from "@/data/siteConfig";
 
@@ -19,238 +21,337 @@ interface NavbarProps {
   onOpenCart?: () => void;
 }
 
+/**
+ * Navbar
+ * Commercial White/Navy/Gold header featuring a circular pulsing menu button
+ * that sweeps open a 3-layer SVG Bezier Wave fullscreen navigation overlay
+ * (inspired by gb-afterlife.webflow.io's `.shape-overlays`).
+ */
 export default function Navbar({
   mode = "samson",
   cartCount = 0,
   onOpenCart,
 }: NavbarProps) {
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[#0B1F4B]/10 bg-white/90 backdrop-blur-xl">
-      {/* Top thin Navy & Gold commercial info bar */}
-      <div className="bg-[#0B1F4B] px-4 py-1.5 text-[11px] text-white">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2">
-          <span className="font-medium text-slate-200">
-            Samson Holdings (Pvt) Ltd. • 140 Courts Road, Mawanella 71500
-          </span>
-          <div className="flex items-center gap-4 font-mono">
-            <a
-              href={SITE_CONFIG.contact.mobilePrimaryHref}
-              className="inline-flex items-center gap-1 text-[#E8C56E] transition hover:text-white"
-            >
-              <Phone className="h-3 w-3" />
-              {SITE_CONFIG.contact.mobilePrimaryDisplay}
-            </a>
-            <span className="hidden text-white/30 sm:inline">|</span>
-            <a
-              href={SITE_CONFIG.contact.phoneHref}
-              className="hidden text-slate-200 transition hover:text-white sm:inline"
-            >
-              HQ: {SITE_CONFIG.contact.phoneDisplay}
-            </a>
+    <>
+      <header className="sticky top-0 z-50 border-b border-[#0B1F4B]/10 bg-white/90 backdrop-blur-xl">
+        {/* Top Navy & Gold commercial bar */}
+        <div className="bg-[#0B1F4B] px-4 py-1.5 text-[11px] text-white">
+          <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2">
+            <span className="font-medium text-slate-200">
+              Samson Holdings (Pvt) Ltd. • 140 Courts Road, Mawanella 71500
+            </span>
+            <div className="flex items-center gap-4 font-mono">
+              <a
+                href={SITE_CONFIG.contact.mobilePrimaryHref}
+                className="inline-flex items-center gap-1 text-[#E8C56E] transition hover:text-white"
+              >
+                <Phone className="h-3 w-3" />
+                {SITE_CONFIG.contact.mobilePrimaryDisplay}
+              </a>
+              <span className="hidden text-white/30 sm:inline">|</span>
+              <a
+                href={SITE_CONFIG.contact.phoneHref}
+                className="hidden text-slate-200 transition hover:text-white sm:inline"
+              >
+                HQ: {SITE_CONFIG.contact.phoneDisplay}
+              </a>
+            </div>
           </div>
         </div>
-      </div>
 
-      {/* Main Nav */}
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
-        {/* Official Uploaded Logo */}
-        <Link
-          href={mode === "glezol" ? "/glezol" : "/"}
-          className="group flex items-center gap-3 focus:outline-none"
-        >
-          <img
-            src={
-              mode === "glezol"
-                ? SITE_CONFIG.glezolLogoPath
-                : SITE_CONFIG.logoPath
-            }
-            alt={
-              mode === "glezol"
-                ? "Glezol Detergents Logo"
-                : `${SITE_CONFIG.companyName} Logo`
-            }
-            className={`w-auto object-contain transition-transform duration-300 group-hover:scale-[1.03] ${
-              mode === "glezol" ? "h-10 sm:h-11" : "h-9 sm:h-10"
-            }`}
-          />
-        </Link>
-
-        {/* Desktop Links */}
-        {mode === "samson" ? (
-          <div className="hidden items-center gap-8 text-sm font-semibold text-[#0B1F4B]/80 md:flex">
-            <a
-              href="#brands"
-              className="transition-colors hover:text-[#C89B3C]"
-            >
-              Brands
-            </a>
-            <a
-              href="#sectors"
-              className="transition-colors hover:text-[#C89B3C]"
-            >
-              Our Sectors
-            </a>
-            <a
-              href="#why-us"
-              className="transition-colors hover:text-[#C89B3C]"
-            >
-              Why Choose Us
-            </a>
-            <a
-              href="#contact"
-              className="transition-colors hover:text-[#C89B3C]"
-            >
-              Contact Us
-            </a>
-          </div>
-        ) : (
-          <div className="hidden items-center gap-8 text-sm font-semibold text-[#0B1F4B]/80 md:flex">
-            <Link
-              href="/"
-              className="inline-flex items-center gap-1.5 text-slate-600 transition-colors hover:text-[#0B1F4B]"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              Samson Holdings
-            </Link>
-            <a
-              href="#glezol-catalog"
-              className="transition-colors hover:text-[#C89B3C]"
-            >
-              Products
-            </a>
-            <a
-              href="#glezol-pricelist"
-              className="transition-colors hover:text-[#C89B3C]"
-            >
-              Official Price List
-            </a>
-            <a
-              href="#glezol-wholesale"
-              className="transition-colors hover:text-[#C89B3C]"
-            >
-              Wholesale
-            </a>
-          </div>
-        )}
-
-        {/* Right Action Buttons */}
-        <div className="flex items-center gap-2.5">
-          {mode === "samson" ? (
-            <Link
-              href="/glezol"
-              className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#0B1F4B] via-[#133273] to-[#0B1F4B] px-4 py-2.5 text-xs font-bold tracking-wide text-white shadow-md shadow-[#0B1F4B]/20 ring-1 ring-[#C89B3C]/60 transition-all duration-300 hover:scale-[1.03] hover:shadow-lg sm:px-5 sm:text-sm"
-            >
-              <Sparkles className="h-3.5 w-3.5 text-[#E8C56E]" />
-              <span>Glezol E-Store</span>
-              <ArrowUpRight className="h-4 w-4 text-[#E8C56E] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </Link>
-          ) : (
-            <button
-              type="button"
-              onClick={onOpenCart}
-              className="group inline-flex items-center gap-2 rounded-full bg-[#0B1F4B] px-4 py-2.5 text-xs font-bold text-white shadow-md shadow-[#0B1F4B]/20 ring-1 ring-[#C89B3C]/60 transition-all duration-300 hover:scale-[1.03] sm:px-5 sm:text-sm"
-            >
-              <ShoppingBag className="h-4 w-4 text-[#E8C56E]" />
-              <span>Order Bag</span>
-              <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[#C89B3C] px-1.5 font-mono text-[11px] font-bold text-[#0B1F4B]">
-                {cartCount}
-              </span>
-            </button>
-          )}
-
-          {/* Mobile Menu Toggle */}
-          <button
-            type="button"
-            aria-label="Toggle Menu"
-            onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#0B1F4B]/15 bg-slate-50 text-[#0B1F4B] transition hover:bg-slate-100 md:hidden"
+        {/* Main Nav */}
+        <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
+          <Link
+            href={mode === "glezol" ? "/glezol" : "/"}
+            className="group flex items-center gap-3 focus:outline-none"
           >
-            {mobileOpen ? (
-              <X className="h-4 w-4" />
-            ) : (
-              <Menu className="h-4 w-4" />
-            )}
-          </button>
-        </div>
-      </nav>
+            <img
+              src={
+                mode === "glezol"
+                  ? SITE_CONFIG.glezolLogoPath
+                  : SITE_CONFIG.logoPath
+              }
+              alt={
+                mode === "glezol"
+                  ? "Glezol Detergents Logo"
+                  : `${SITE_CONFIG.companyName} Logo`
+              }
+              className={`w-auto object-contain transition-transform duration-300 group-hover:scale-[1.03] ${
+                mode === "glezol" ? "h-10 sm:h-11" : "h-9 sm:h-10"
+              }`}
+            />
+          </Link>
 
-      {/* Mobile Dropdown */}
-      {mobileOpen && (
-        <div className="border-t border-[#0B1F4B]/10 bg-white px-4 py-4 shadow-xl md:hidden">
+          {/* Desktop Quick Links */}
           {mode === "samson" ? (
-            <div className="flex flex-col gap-2 text-sm font-semibold text-[#0B1F4B]">
+            <div className="hidden items-center gap-8 text-sm font-semibold text-[#0B1F4B]/80 md:flex">
               <a
                 href="#brands"
-                onClick={() => setMobileOpen(false)}
-                className="rounded-xl px-3 py-2 hover:bg-slate-100"
+                className="transition-colors hover:text-[#C89B3C]"
               >
-                Brands &amp; Partners
+                Brands
               </a>
               <a
                 href="#sectors"
-                onClick={() => setMobileOpen(false)}
-                className="rounded-xl px-3 py-2 hover:bg-slate-100"
+                className="transition-colors hover:text-[#C89B3C]"
               >
                 Our Sectors
               </a>
               <a
                 href="#why-us"
-                onClick={() => setMobileOpen(false)}
-                className="rounded-xl px-3 py-2 hover:bg-slate-100"
+                className="transition-colors hover:text-[#C89B3C]"
               >
                 Why Choose Us
               </a>
               <a
                 href="#contact"
-                onClick={() => setMobileOpen(false)}
-                className="rounded-xl px-3 py-2 hover:bg-slate-100"
+                className="transition-colors hover:text-[#C89B3C]"
               >
-                Contact Us
+                Contact
               </a>
-              <Link
-                href="/glezol"
-                onClick={() => setMobileOpen(false)}
-                className="mt-1 inline-flex items-center justify-center gap-2 rounded-xl bg-[#0B1F4B] px-4 py-3 font-bold text-white ring-1 ring-[#C89B3C]"
-              >
-                Open Glezol E-Store <ArrowUpRight className="h-4 w-4 text-[#E8C56E]" />
-              </Link>
             </div>
           ) : (
-            <div className="flex flex-col gap-2 text-sm font-semibold text-[#0B1F4B]">
+            <div className="hidden items-center gap-8 text-sm font-semibold text-[#0B1F4B]/80 md:flex">
               <Link
                 href="/"
-                onClick={() => setMobileOpen(false)}
-                className="inline-flex items-center gap-2 rounded-xl px-3 py-2 text-slate-600 hover:bg-slate-100"
+                className="inline-flex items-center gap-1.5 text-slate-600 transition-colors hover:text-[#0B1F4B]"
               >
-                <ArrowLeft className="h-4 w-4" /> Back to Samson Holdings
+                <ArrowLeft className="h-3.5 w-3.5" />
+                Samson Holdings
               </Link>
               <a
                 href="#glezol-catalog"
-                onClick={() => setMobileOpen(false)}
-                className="rounded-xl px-3 py-2 hover:bg-slate-100"
+                className="transition-colors hover:text-[#C89B3C]"
               >
                 Products
               </a>
               <a
                 href="#glezol-pricelist"
-                onClick={() => setMobileOpen(false)}
-                className="rounded-xl px-3 py-2 hover:bg-slate-100"
+                className="transition-colors hover:text-[#C89B3C]"
               >
-                Official Price List
+                Price List
               </a>
               <a
                 href="#glezol-wholesale"
-                onClick={() => setMobileOpen(false)}
-                className="rounded-xl px-3 py-2 hover:bg-slate-100"
+                className="transition-colors hover:text-[#C89B3C]"
               >
-                Wholesale Inquiries
+                Wholesale
               </a>
             </div>
           )}
+
+          {/* Right Actions: CTA + Circular Pulsing Wave-Menu Button */}
+          <div className="flex items-center gap-3">
+            {mode === "samson" ? (
+              <Link
+                href="/glezol"
+                className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#0B1F4B] via-[#133273] to-[#0B1F4B] px-4 py-2 text-xs font-bold tracking-wide text-white shadow-md shadow-[#0B1F4B]/20 ring-1 ring-[#C89B3C]/60 transition-all duration-300 hover:scale-[1.03] sm:px-5 sm:py-2.5 sm:text-sm"
+              >
+                <Sparkles className="h-3.5 w-3.5 text-[#E8C56E]" />
+                <span>Glezol E-Store</span>
+                <ArrowUpRight className="h-4 w-4 text-[#E8C56E] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </Link>
+            ) : (
+              <button
+                type="button"
+                onClick={onOpenCart}
+                className="group inline-flex items-center gap-2 rounded-full bg-[#0B1F4B] px-4 py-2 text-xs font-bold text-white shadow-md shadow-[#0B1F4B]/20 ring-1 ring-[#C89B3C]/60 transition-all duration-300 hover:scale-[1.03] sm:px-5 sm:py-2.5 sm:text-sm"
+              >
+                <ShoppingBag className="h-4 w-4 text-[#E8C56E]" />
+                <span>Order Bag</span>
+                <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[#C89B3C] px-1.5 font-mono text-[11px] font-bold text-[#0B1F4B]">
+                  {cartCount}
+                </span>
+              </button>
+            )}
+
+            {/* Signature Circular Pulsing Menu Trigger */}
+            <button
+              type="button"
+              aria-label={menuOpen ? "Close Menu" : "Open Fullscreen Menu"}
+              onClick={() => setMenuOpen((prev) => !prev)}
+              className="relative inline-flex h-10 w-10 items-center justify-center rounded-full border-2 border-[#C89B3C] bg-white text-[#0B1F4B] shadow-sm transition hover:bg-[#0B1F4B] hover:text-white"
+            >
+              {!menuOpen && (
+                <span
+                  aria-hidden="true"
+                  className="animate-pulse-ring pointer-events-none absolute inset-0 rounded-full border border-[#C89B3C]"
+                />
+              )}
+              {menuOpen ? (
+                <X className="h-4 w-4" />
+              ) : (
+                <Menu className="h-4 w-4" />
+              )}
+            </button>
+          </div>
+        </nav>
+      </header>
+
+      {/* ====================================================================
+          3-LAYER SVG BEZIER WAVE FULLSCREEN NAVIGATION OVERLAY
+          (Slate Navy -> Brushed Gold -> Deep Navy)
+         ==================================================================== */}
+      <div
+        aria-hidden={!menuOpen}
+        className={`fixed inset-0 z-[70] transition-all duration-700 ${
+          menuOpen
+            ? "pointer-events-auto visible opacity-100"
+            : "pointer-events-none invisible opacity-0"
+        }`}
+      >
+        {/* Layer 1: Slate Navy Bezier Wave */}
+        <div
+          className={`absolute inset-0 transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] ${
+            menuOpen ? "translate-y-0" : "-translate-y-full"
+          }`}
+        >
+          <svg
+            viewBox="0 0 1440 900"
+            preserveAspectRatio="none"
+            className="h-full w-full"
+          >
+            <path
+              d="M0,0 L1440,0 L1440,840 Q1080,900 720,840 T0,840 Z"
+              fill="#173882"
+            />
+          </svg>
         </div>
-      )}
-    </header>
+
+        {/* Layer 2: Brushed Gold Bezier Wave */}
+        <div
+          className={`absolute inset-0 transition-transform delay-75 duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] ${
+            menuOpen ? "translate-y-0" : "-translate-y-full"
+          }`}
+        >
+          <svg
+            viewBox="0 0 1440 900"
+            preserveAspectRatio="none"
+            className="h-full w-full"
+          >
+            <path
+              d="M0,0 L1440,0 L1440,860 Q1080,800 720,860 T0,860 Z"
+              fill="#C89B3C"
+            />
+          </svg>
+        </div>
+
+        {/* Layer 3: Deep Navy Main Drawer Surface */}
+        <div
+          className={`absolute inset-0 flex flex-col justify-between bg-[#0B1F4B] px-6 py-8 text-white transition-transform delay-150 duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] sm:px-12 ${
+            menuOpen ? "translate-y-0" : "-translate-y-full"
+          }`}
+        >
+          {/* Top Bar Inside Overlay */}
+          <div className="mx-auto flex w-full max-w-7xl items-center justify-between">
+            <div className="rounded-xl bg-white px-4 py-2">
+              <img
+                src={SITE_CONFIG.logoPath}
+                alt={SITE_CONFIG.companyName}
+                className="h-8 w-auto object-contain"
+              />
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setMenuOpen(false)}
+              aria-label="Close Fullscreen Menu"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border-2 border-[#C89B3C] bg-white/10 text-white transition hover:bg-[#C89B3C] hover:text-[#0B1F4B]"
+            >
+              <X className="h-5 w-5" />
+            </button>
+          </div>
+
+          {/* Two-Column Editorial Navigation Content */}
+          <div className="mx-auto grid w-full max-w-7xl items-center gap-10 py-6 md:grid-cols-12">
+            {/* Left: Large Stacked Display Anchors */}
+            <div className="space-y-3 md:col-span-7">
+              <p className="font-mono text-xs font-bold tracking-[0.28em] text-[#E8C56E] uppercase">
+                Navigation
+              </p>
+              <div className="flex flex-col space-y-2">
+                <Link
+                  href="/"
+                  onClick={() => setMenuOpen(false)}
+                  className="font-display text-3xl font-extrabold tracking-tight text-white transition hover:translate-x-3 hover:text-[#E8C56E] sm:text-5xl"
+                >
+                  01. SAMSON HOLDINGS
+                </Link>
+                <Link
+                  href="/glezol"
+                  onClick={() => setMenuOpen(false)}
+                  className="font-display inline-flex items-center gap-3 text-3xl font-extrabold tracking-tight text-[#E8C56E] transition hover:translate-x-3 sm:text-5xl"
+                >
+                  02. GLEZOL E-STORE
+                  <ArrowUpRight className="h-7 w-7" />
+                </Link>
+                <Link
+                  href="/#sectors"
+                  onClick={() => setMenuOpen(false)}
+                  className="font-display text-3xl font-extrabold tracking-tight text-white transition hover:translate-x-3 hover:text-[#E8C56E] sm:text-5xl"
+                >
+                  03. OUR 5 SECTORS
+                </Link>
+                <Link
+                  href="/#why-us"
+                  onClick={() => setMenuOpen(false)}
+                  className="font-display text-3xl font-extrabold tracking-tight text-white transition hover:translate-x-3 hover:text-[#E8C56E] sm:text-5xl"
+                >
+                  04. WHY CHOOSE US
+                </Link>
+                <Link
+                  href="/#contact"
+                  onClick={() => setMenuOpen(false)}
+                  className="font-display text-3xl font-extrabold tracking-tight text-white transition hover:translate-x-3 hover:text-[#E8C56E] sm:text-5xl"
+                >
+                  05. CONTACT &amp; TRADE
+                </Link>
+              </div>
+            </div>
+
+            {/* Right: Corporate Overview Block */}
+            <div className="rounded-2xl border border-[#C89B3C]/40 bg-white/5 p-6 backdrop-blur-md md:col-span-5">
+              <p className="font-mono text-xs font-bold tracking-widest text-[#E8C56E] uppercase">
+                About Samson Holdings
+              </p>
+              <p className="mt-3 text-sm leading-relaxed text-slate-200">
+                Founded in the mid-1990s in Mawanella in offset and large-format
+                fabric printing, Samson Holdings (Pvt) Ltd. manufactures and
+                imports essential products across Paint, Glezol Detergents,
+                Printing Chemicals, Screen Printing, and Digital Solutions.
+              </p>
+
+              <div className="mt-6 space-y-2.5 border-t border-white/15 pt-5 text-xs text-slate-200">
+                <div className="flex items-center gap-2">
+                  <MapPin className="h-4 w-4 text-[#E8C56E]" />
+                  <span>{SITE_CONFIG.contact.address}</span>
+                </div>
+                <div className="flex items-center gap-2 font-mono">
+                  <Phone className="h-4 w-4 text-[#E8C56E]" />
+                  <span>
+                    {SITE_CONFIG.contact.mobilePrimaryDisplay} /{" "}
+                    {SITE_CONFIG.contact.mobileSecondaryDisplay}
+                  </span>
+                </div>
+                <div className="flex items-center gap-2 font-mono">
+                  <Mail className="h-4 w-4 text-[#E8C56E]" />
+                  <span>{SITE_CONFIG.contact.email}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="mx-auto flex w-full max-w-7xl items-center justify-between border-t border-white/15 pt-4 text-xs text-slate-400">
+            <span>© 2026 {SITE_CONFIG.companyName}</span>
+            <span className="font-mono text-[#E8C56E]">
+              MAWANELLA • KEGALLE DISTRICT
+            </span>
+          </div>
+        </div>
+      </div>
+    </>
   );
 }

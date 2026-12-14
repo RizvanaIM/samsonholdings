@@ -1,16 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowUpRight,
   CheckCircle2,
-  Droplets,
-  Paintbrush,
-  Cpu,
   X,
 } from "lucide-react";
-import TiltCard from "./TiltCard";
 import Reveal from "./Reveal";
 import { SECTORS, type SectorItem } from "@/data/siteConfig";
 
@@ -18,16 +14,38 @@ interface SectorsSectionProps {
   onSelectSectorInquiry?: (sectorTitle: string) => void;
 }
 
-const SECTOR_ICONS: Record<string, React.ReactNode> = {
-  detergents: <Droplets className="h-5 w-5 text-[#C89B3C]" />,
-  paint: <Paintbrush className="h-5 w-5 text-[#0B1F4B]" />,
-  "samson-it": <Cpu className="h-5 w-5 text-[#0B1F4B]" />,
-};
-
+/**
+ * SectorsSection
+ * Inspired by gb-afterlife.webflow.io's `#ghostbusters` interactive roster:
+ * - Split masked headings (`OUR` / `FIVE` / `SECTORS`)
+ * - Animated Gold hairline dividers drawing horizontally (`scaleX(0 -> 1)`)
+ * - Full-width interactive rows (01–05) with oval index badges
+ * - Cursor-following floating real-image mask preview on hover!
+ */
 export default function SectorsSection({
   onSelectSectorInquiry,
 }: SectorsSectionProps) {
+  const sectionRef = useRef<HTMLElement>(null);
+  const [linesDrawn, setLinesDrawn] = useState(false);
+  const [hoveredSector, setHoveredSector] = useState<SectorItem | null>(null);
+  const [cursorPos, setCursorPos] = useState({ x: 0, y: 0 });
   const [selectedModal, setSelectedModal] = useState<SectorItem | null>(null);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setLinesDrawn(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.12 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   const handleInquiryClick = (sectorTitle: string) => {
     setSelectedModal(null);
@@ -40,159 +58,159 @@ export default function SectorsSection({
 
   return (
     <section
+      ref={sectionRef}
       id="sectors"
       className="relative z-10 mx-auto max-w-7xl px-4 py-20 sm:px-6"
     >
+      {/* Split Kinetic Header */}
       <Reveal>
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
-            <span className="font-mono text-xs font-bold tracking-widest text-[#C89B3C] uppercase">
-              Our Core Business Divisions
+            <span className="font-mono text-xs font-bold tracking-[0.25em] text-[#C89B3C] uppercase">
+              What We Build &amp; Import
             </span>
-            <h2 className="font-display mt-2 text-3xl font-extrabold tracking-tight text-[#0B1F4B] sm:text-5xl">
-              THREE MAIN{" "}
+            <h2 className="font-display mt-2 text-4xl leading-[0.95] font-extrabold tracking-tight text-[#0B1F4B] sm:text-6xl">
+              OUR FIVE <br />
               <span className="text-[#C89B3C]">SECTORS.</span>
             </h2>
           </div>
           <p className="max-w-md text-sm leading-relaxed text-slate-600">
-            Select{" "}
-            <strong className="text-[#0B1F4B]">Glezol</strong> to
-            browse our live 2026 Price List and WhatsApp E-Store, or inquire
-            directly across any industrial division.
+            Hover any division below to preview, tap{" "}
+            <strong className="text-[#0B1F4B]">Detergents (Glezol)</strong> to
+            shop our live WhatsApp E-Store, or request trade specifications.
           </p>
         </div>
       </Reveal>
 
-      {/* Three equal sector cards */}
-      <div className="mt-12 grid gap-6 md:grid-cols-3">
+      {/* Cursor-Following Floating Image Mask Preview (Desktop Hover) */}
+      {hoveredSector && (
+        <div
+          aria-hidden="true"
+          style={{
+            left: `${cursorPos.x}px`,
+            top: `${cursorPos.y}px`,
+            transform: "translate(24px, -50%)",
+          }}
+          className="pointer-events-none fixed z-40 hidden h-52 w-72 overflow-hidden rounded-2xl border-2 border-[#C89B3C] bg-white p-2 shadow-2xl transition-opacity duration-200 lg:block"
+        >
+          <img
+            src={hoveredSector.imagePlaceholder}
+            alt={hoveredSector.title}
+            className="h-full w-full rounded-xl object-cover"
+          />
+          <div className="absolute right-3 bottom-3 rounded-full bg-[#0B1F4B] px-3 py-1 font-mono text-[10px] font-bold text-[#E8C56E]">
+            {hoveredSector.externalRoute ? "OPEN E-STORE →" : "VIEW SPECS"}
+          </div>
+        </div>
+      )}
+
+      {/* Interactive Roster Rows with Line-Draw Dividers */}
+      <div
+        className="mt-14"
+        onMouseMove={(e) => setCursorPos({ x: e.clientX, y: e.clientY })}
+        onMouseLeave={() => setHoveredSector(null)}
+      >
         {SECTORS.map((sector, idx) => {
-          const isFeatured = false;
+          const indexLabel = `0${idx + 1}`;
+          const isGlezol = Boolean(sector.externalRoute);
 
           return (
-            <Reveal key={sector.id} delayMs={idx * 70}>
-              <TiltCard
-                className={`group flex h-full flex-col justify-between p-6 transition-all duration-300 ${
-                  isFeatured
-                    ? "border-2 border-[#C89B3C] bg-gradient-to-br from-[#0B1F4B] via-[#102A63] to-[#0B1F4B] text-white shadow-2xl shadow-[#0B1F4B]/20"
-                    : "commercial-card border border-slate-200 bg-white text-[#0B1F4B] hover:border-[#C89B3C]/70"
+            <div key={sector.id} className="group relative">
+              {/* Animated Gold/Navy Line-Draw Hairline */}
+              <div
+                style={{
+                  transitionDelay: `${idx * 90}ms`,
+                  transform: linesDrawn ? "scaleX(1)" : "scaleX(0.02)",
+                }}
+                className="h-[1px] w-full origin-left bg-gradient-to-r from-[#0B1F4B] via-[#C89B3C] to-[#0B1F4B]/20 transition-transform duration-700 ease-out"
+              />
+
+              <div
+                onMouseEnter={() => setHoveredSector(sector)}
+                className={`flex flex-col justify-between gap-5 py-7 transition-all duration-300 md:flex-row md:items-center md:px-4 ${
+                  isGlezol
+                    ? "rounded-xl bg-gradient-to-r from-[#0B1F4B]/[0.03] via-[#C89B3C]/[0.08] to-transparent"
+                    : "hover:bg-slate-50/80"
                 }`}
-                glowColor={
-                  isFeatured
-                    ? "rgba(200, 155, 60, 0.28)"
-                    : "rgba(11, 31, 75, 0.08)"
-                }
               >
-                <div className="relative z-20">
-                  {/* Top Bar */}
-                  <div className="flex items-center justify-between gap-2">
-                    <span
-                      className={`inline-flex items-center gap-2 rounded-full px-3 py-1 font-mono text-[11px] font-bold ${
-                        isFeatured
-                          ? "border border-[#C89B3C]/50 bg-white/10 text-[#E8C56E]"
-                          : "border border-slate-200 bg-slate-50 text-[#0B1F4B]"
-                      }`}
-                    >
-                      {SECTOR_ICONS[sector.id]}
-                      {sector.shortTag}
-                    </span>
+                {/* Left: Oval Index + Title + Tag */}
+                <div className="flex items-start gap-4 sm:items-center sm:gap-6">
+                  <span
+                    className={`inline-flex h-10 w-14 shrink-0 items-center justify-center rounded-full border font-mono text-xs font-extrabold transition-colors ${
+                      isGlezol
+                        ? "border-[#C89B3C] bg-[#0B1F4B] text-[#E8C56E]"
+                        : "border-[#0B1F4B]/25 bg-white text-[#0B1F4B] group-hover:border-[#C89B3C] group-hover:bg-[#0B1F4B] group-hover:text-white"
+                    }`}
+                  >
+                    {indexLabel}
+                  </span>
 
-                    {isFeatured && (
-                      <span className="rounded-full bg-[#C89B3C] px-3 py-1 font-mono text-[10px] font-extrabold text-[#0B1F4B]">
-                        E-STORE LIVE
-                      </span>
-                    )}
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <h3 className="font-display text-2xl font-extrabold tracking-tight text-[#0B1F4B] transition-transform duration-300 group-hover:translate-x-1 sm:text-3xl">
+                        {sector.title}
+                      </h3>
+                      {isGlezol && (
+                        <span className="rounded-full bg-[#C89B3C] px-2.5 py-0.5 font-mono text-[10px] font-extrabold text-[#0B1F4B]">
+                          E-STORE LIVE
+                        </span>
+                      )}
+                    </div>
+                    <p className="mt-1 max-w-xl text-sm text-slate-600">
+                      {sector.headline}
+                    </p>
                   </div>
-
-                  {/* Image Preview */}
-                  <div
-                    className={`mt-5 overflow-hidden rounded-xl border ${
-                      isFeatured
-                        ? "border-white/15 bg-white"
-                        : "border-slate-200 bg-slate-900"
-                    }`}
-                  >
-                    <img
-                      src={sector.imagePlaceholder}
-                      alt={sector.title}
-                      className={`w-full object-cover transition-transform duration-500 group-hover:scale-105 ${
-                        isFeatured ? "h-56 sm:h-64" : "h-44"
-                      }`}
-                    />
-                  </div>
-
-                  <h3
-                    className={`font-display mt-5 text-2xl font-bold ${
-                      isFeatured ? "text-white" : "text-[#0B1F4B]"
-                    }`}
-                  >
-                    {sector.title}
-                  </h3>
-                  <p
-                    className={`mt-2 text-sm leading-relaxed ${
-                      isFeatured ? "text-slate-200" : "text-slate-600"
-                    }`}
-                  >
-                    {sector.description}
-                  </p>
-
-                  {/* Highlights */}
-                  <ul className="mt-4 space-y-1.5">
-                    {sector.highlights.map((item) => (
-                      <li
-                        key={item}
-                        className={`flex items-center gap-2 text-xs ${
-                          isFeatured ? "text-slate-200" : "text-slate-600"
-                        }`}
-                      >
-                        <CheckCircle2
-                          className={`h-3.5 w-3.5 shrink-0 ${
-                            isFeatured ? "text-[#E8C56E]" : "text-[#C89B3C]"
-                          }`}
-                        />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
                 </div>
 
-                {/* Card Footer CTA */}
-                <div
-                  className={`relative z-20 mt-6 flex items-center justify-between gap-3 border-t pt-4 ${
-                    isFeatured ? "border-white/15" : "border-slate-200"
-                  }`}
-                >
+                {/* Right: Mobile Thumbnail + Action Button */}
+                <div className="flex items-center justify-between gap-3 md:justify-end">
+                  <img
+                    src={sector.imagePlaceholder}
+                    alt={sector.title}
+                    className="h-12 w-16 rounded-lg border border-slate-200 object-cover lg:hidden"
+                  />
+
                   {sector.externalRoute ? (
                     <Link
                       href={sector.externalRoute}
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#C89B3C] via-[#E5BE67] to-[#C89B3C] px-5 py-3 text-sm font-extrabold text-[#0B1F4B] shadow-md transition-all duration-300 hover:scale-[1.01]"
+                      className="inline-flex items-center gap-2 rounded-full bg-[#0B1F4B] px-6 py-3 text-xs font-bold text-white shadow-md ring-1 ring-[#C89B3C] transition hover:scale-[1.03] hover:bg-[#132E6B]"
                     >
                       <span>{sector.ctaLabel}</span>
-                      <ArrowUpRight className="h-4 w-4" />
+                      <ArrowUpRight className="h-4 w-4 text-[#E8C56E]" />
                     </Link>
                   ) : (
-                    <>
+                    <div className="flex items-center gap-3">
                       <button
                         type="button"
                         onClick={() => setSelectedModal(sector)}
-                        className="text-xs font-semibold text-slate-600 underline decoration-[#C89B3C] underline-offset-4 transition hover:text-[#0B1F4B]"
+                        className="rounded-full border border-slate-300 bg-white px-4 py-2.5 text-xs font-bold text-[#0B1F4B] transition hover:border-[#C89B3C]"
                       >
-                        View Specs
+                        Specs
                       </button>
                       <button
                         type="button"
                         onClick={() => handleInquiryClick(sector.title)}
-                        className="inline-flex items-center gap-1.5 rounded-full bg-[#0B1F4B] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#16367D]"
+                        className="inline-flex items-center gap-1.5 rounded-full bg-[#0B1F4B] px-5 py-2.5 text-xs font-bold text-white transition hover:bg-[#16367D]"
                       >
                         <span>{sector.ctaLabel}</span>
                         <ArrowUpRight className="h-3.5 w-3.5 text-[#E8C56E]" />
                       </button>
-                    </>
+                    </div>
                   )}
                 </div>
-              </TiltCard>
-            </Reveal>
+              </div>
+            </div>
           );
         })}
+
+        {/* Bottom Closing Hairline */}
+        <div
+          style={{
+            transitionDelay: "450ms",
+            transform: linesDrawn ? "scaleX(1)" : "scaleX(0.02)",
+          }}
+          className="h-[1px] w-full origin-left bg-gradient-to-r from-[#0B1F4B] via-[#C89B3C] to-[#0B1F4B]/20 transition-transform duration-700 ease-out"
+        />
       </div>
 
       {/* Quick Specs Modal */}
