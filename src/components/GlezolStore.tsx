@@ -250,18 +250,20 @@ export default function GlezolStore() {
           <div className="grid items-center gap-10 lg:grid-cols-12">
             {/* Left Copy */}
             <div className="lg:col-span-7">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#C89B3C]/50 bg-[#C89B3C]/10 px-4 py-1.5 font-mono text-xs font-bold text-[#0B1F4B]">
-                <Sparkles className="h-3.5 w-3.5 text-[#C89B3C]" />
-                OFFICIAL GLEZOL E-STORE • PRICE LIST{" "}
-                {GLEZOL_PRICE_LIST_EFFECTIVE_DATE}
+              <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-[#C89B3C]/50 bg-[#C89B3C]/10 px-3.5 py-1.5 font-mono text-[10px] font-bold text-[#0B1F4B] sm:px-4 sm:text-xs">
+                <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#C89B3C]" />
+                <span className="truncate">
+                  OFFICIAL GLEZOL E-STORE • PRICE LIST{" "}
+                  {GLEZOL_PRICE_LIST_EFFECTIVE_DATE}
+                </span>
               </div>
 
-              <h1 className="font-display mt-5 text-4xl leading-[1.07] font-extrabold tracking-tight text-[#0B1F4B] sm:text-5xl lg:text-6xl">
+              <h1 className="font-display mt-5 text-3xl leading-[1.08] font-extrabold tracking-tight text-[#0B1F4B] sm:text-5xl lg:text-6xl">
                 TRUSTED CLEANING POWER FOR{" "}
                 <span className="text-[#C89B3C]">HOME, INDUSTRY &amp; AUTO.</span>
               </h1>
 
-              <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
+              <p className="mt-4 max-w-xl text-sm leading-relaxed text-slate-600 sm:mt-5 sm:text-lg">
                 Manufactured and marketed by{" "}
                 <strong className="text-[#0B1F4B]">
                   Samson Holdings (Pvt) Ltd.
@@ -271,17 +273,17 @@ export default function GlezolStore() {
               </p>
 
               {/* Hero Action Buttons */}
-              <div className="mt-8 flex flex-wrap items-center gap-4">
+              <div className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
                 <a
                   href="#glezol-catalog"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#0B1F4B] px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-[#0B1F4B]/20 ring-1 ring-[#C89B3C] transition hover:scale-[1.02] hover:bg-[#132E6B]"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#0B1F4B] px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-[#0B1F4B]/20 ring-1 ring-[#C89B3C] transition hover:scale-[1.02] hover:bg-[#132E6B] sm:w-auto"
                 >
                   <ShoppingBag className="h-4 w-4 text-[#E8C56E]" />
                   <span>Shop All Products</span>
                 </a>
                 <a
                   href="#glezol-pricelist"
-                  className="inline-flex items-center gap-2 rounded-full border-2 border-[#C89B3C] bg-white px-6 py-3.5 text-sm font-bold text-[#0B1F4B] transition hover:bg-[#C89B3C]/10"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full border-2 border-[#C89B3C] bg-white px-6 py-3.5 text-sm font-bold text-[#0B1F4B] transition hover:bg-[#C89B3C]/10 sm:w-auto"
                 >
                   <FileSpreadsheet className="h-4 w-4 text-[#C89B3C]" />
                   <span>View Official Price List</span>
@@ -289,7 +291,7 @@ export default function GlezolStore() {
               </div>
 
               {/* E-Store Highlights */}
-              <div className="mt-9 grid grid-cols-3 gap-3 border-t border-slate-200 pt-6">
+              <div className="mt-8 grid grid-cols-1 gap-3 border-t border-slate-200 pt-6 sm:mt-9 sm:grid-cols-3">
                 <div>
                   <div className="flex items-center gap-1.5 text-xs font-bold text-[#0B1F4B] sm:text-sm">
                     <Zap className="h-4 w-4 text-[#C89B3C]" /> Instant Order
@@ -406,7 +408,7 @@ export default function GlezolStore() {
                     </div>
 
                     {/* Thumbnail Strip of Real Bottles */}
-                    <div className="relative z-20 mt-3.5 grid grid-cols-6 gap-1.5">
+                    <div className="relative z-20 mt-3.5 grid grid-cols-3 gap-2 sm:grid-cols-6 sm:gap-1.5">
                       {heroFeatured.map((item, idx) => (
                         <button
                           key={item.productId}
@@ -735,7 +737,48 @@ export default function GlezolStore() {
                 </span>
               </div>
 
-              <div className="overflow-x-auto">
+              {/* Mobile Card List (easy thumb tap on < md) */}
+              <div className="divide-y divide-slate-200 md:hidden">
+                {GLEZOL_PRODUCTS.filter(
+                  (p) => p.category !== "Combo Offers"
+                ).flatMap((product) =>
+                  product.variants.map((variant, vIndex) => (
+                    <div
+                      key={`mob-${variant.sku}`}
+                      className="flex items-center justify-between gap-3 px-4 py-3.5"
+                    >
+                      <div className="min-w-0">
+                        <p className="truncate text-sm font-bold text-[#0B1F4B]">
+                          {product.name}
+                        </p>
+                        <p className="text-xs text-slate-500">
+                          {product.fragrance} •{" "}
+                          <span className="font-mono font-semibold text-[#0B1F4B]">
+                            {variant.size}
+                          </span>
+                        </p>
+                      </div>
+                      <div className="flex shrink-0 items-center gap-2.5">
+                        <span className="font-mono text-xs font-extrabold text-[#0B1F4B]">
+                          {variant.priceLKR !== null
+                            ? formatLKR(variant.priceLKR)
+                            : "Quote"}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => handleAddToCart(product, vIndex)}
+                          className="inline-flex items-center gap-1 rounded-full border border-[#0B1F4B]/20 bg-slate-50 px-3 py-1.5 text-xs font-bold text-[#0B1F4B] active:bg-[#0B1F4B] active:text-white"
+                        >
+                          <Plus className="h-3 w-3" /> Add
+                        </button>
+                      </div>
+                    </div>
+                  ))
+                )}
+              </div>
+
+              {/* Desktop Commercial Table */}
+              <div className="hidden overflow-x-auto md:block">
                 <table className="w-full text-left text-sm">
                   <thead className="border-b border-slate-200 bg-slate-50 font-mono text-xs font-bold text-[#0B1F4B] uppercase">
                     <tr>
@@ -886,7 +929,7 @@ export default function GlezolStore() {
         <button
           type="button"
           onClick={() => setCartOpen(true)}
-          className="fixed right-5 bottom-5 z-40 inline-flex items-center gap-3 rounded-full bg-[#0B1F4B] px-5 py-3.5 text-sm font-bold text-white shadow-2xl ring-2 ring-[#C89B3C] transition hover:scale-105"
+          className="fixed right-4 bottom-4 left-4 z-40 inline-flex items-center justify-center gap-3 rounded-full bg-[#0B1F4B] px-5 py-3.5 text-sm font-bold text-white shadow-2xl ring-2 ring-[#C89B3C] transition hover:scale-105 sm:right-5 sm:bottom-5 sm:left-auto"
         >
           <ShoppingBag className="h-4 w-4 text-[#E8C56E]" />
           <span>

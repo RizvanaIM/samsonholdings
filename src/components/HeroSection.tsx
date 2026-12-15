@@ -54,7 +54,7 @@ export default function HeroSection() {
         setPaused(false);
         setMouseTilt({ rx: 0, ry: 0 });
       }}
-      className="relative z-10 min-h-[620px] overflow-hidden bg-[#0B1F4B] text-white sm:min-h-[680px] lg:min-h-[740px]"
+      className="relative z-10 min-h-[540px] overflow-hidden bg-[#0B1F4B] text-white sm:min-h-[680px] lg:min-h-[740px]"
     >
       {/* ====================================================================
           SLIDING FULL-BLEED BACKGROUND IMAGES + KEN BURNS ZOOM
@@ -104,12 +104,12 @@ export default function HeroSection() {
       {/* ====================================================================
           HERO CONTENT OVERLAY
          ==================================================================== */}
-      <div className="relative z-10 mx-auto flex min-h-[620px] max-w-7xl flex-col justify-between px-4 pt-10 pb-8 sm:min-h-[680px] sm:px-6 sm:pt-14 lg:min-h-[740px]">
+      <div className="relative z-10 mx-auto flex min-h-[540px] max-w-7xl flex-col justify-between px-4 pt-6 pb-6 sm:min-h-[680px] sm:px-6 sm:pt-14 sm:pb-8 lg:min-h-[740px]">
         {/* Top Heritage Stamp */}
-        <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] font-bold tracking-[0.22em] text-[#E8C56E] uppercase">
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#C89B3C]/50 bg-[#0B1F4B]/70 px-3.5 py-1 backdrop-blur-md">
-            <span className="h-2 w-2 animate-ping rounded-full bg-[#E8C56E]" />
-            <span>{activeSlide.eyebrow}</span>
+        <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] font-bold tracking-[0.16em] text-[#E8C56E] uppercase sm:text-[11px] sm:tracking-[0.22em]">
+          <span className="inline-flex max-w-full items-center gap-2 rounded-full border border-[#C89B3C]/50 bg-[#0B1F4B]/70 px-3 py-1 backdrop-blur-md sm:px-3.5">
+            <span className="h-2 w-2 shrink-0 animate-ping rounded-full bg-[#E8C56E]" />
+            <span className="truncate">{activeSlide.eyebrow}</span>
           </span>
           <span className="hidden text-slate-300 sm:inline">
             MAWANELLA • KEGALLE DISTRICT • SRI LANKA
@@ -117,27 +117,27 @@ export default function HeroSection() {
         </div>
 
         {/* Center Grid: Editorial Headline Left + 3D Glass Sector Card Right */}
-        <div className="my-auto grid items-center gap-10 py-8 lg:grid-cols-12">
+        <div className="my-auto grid items-center gap-7 py-5 sm:gap-10 sm:py-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <div key={activeSlide.id} className="animate-fade-up">
-              <h1 className="font-display text-4xl leading-[1.06] font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
+              <h1 className="font-display text-3xl leading-[1.08] font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
                 {activeSlide.title}{" "}
                 <span className="block bg-gradient-to-r from-[#E8C56E] via-[#F6E2A5] to-[#C89B3C] bg-clip-text text-transparent">
                   {activeSlide.highlight}
                 </span>
               </h1>
 
-              <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-200 sm:text-lg">
+              <p className="mt-4 max-w-xl text-sm leading-relaxed text-slate-200 sm:mt-5 sm:text-lg">
                 {activeSlide.description}
               </p>
             </div>
 
             {/* Dual CTAs */}
-            <div className="mt-8 flex flex-wrap items-center gap-3.5">
+            <div className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
               {activeSlide.ctaHref.startsWith("/") ? (
                 <Link
                   href={activeSlide.ctaHref}
-                  className="group relative inline-flex items-center gap-2.5 overflow-hidden rounded-full bg-gradient-to-r from-[#C89B3C] via-[#E8C56E] to-[#C89B3C] px-7 py-3.5 text-sm font-extrabold text-[#0B1F4B] shadow-xl transition hover:scale-[1.03]"
+                  className="group relative inline-flex w-full items-center justify-center gap-2.5 overflow-hidden rounded-full bg-gradient-to-r from-[#C89B3C] via-[#E8C56E] to-[#C89B3C] px-6 py-3.5 text-sm font-extrabold text-[#0B1F4B] shadow-xl transition hover:scale-[1.03] sm:w-auto sm:px-7"
                 >
                   <Sparkles className="h-4 w-4" />
                   <span>{activeSlide.ctaLabel}</span>
@@ -146,7 +146,7 @@ export default function HeroSection() {
               ) : (
                 <a
                   href={activeSlide.ctaHref}
-                  className="group inline-flex items-center gap-2.5 rounded-full bg-gradient-to-r from-[#C89B3C] via-[#E8C56E] to-[#C89B3C] px-7 py-3.5 text-sm font-extrabold text-[#0B1F4B] shadow-xl transition hover:scale-[1.03]"
+                  className="group inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-[#C89B3C] via-[#E8C56E] to-[#C89B3C] px-6 py-3.5 text-sm font-extrabold text-[#0B1F4B] shadow-xl transition hover:scale-[1.03] sm:w-auto sm:px-7"
                 >
                   <span>{activeSlide.ctaLabel}</span>
                   <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -155,7 +155,7 @@ export default function HeroSection() {
 
               <Link
                 href="/glezol"
-                className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-6 py-3.5 text-sm font-bold text-white backdrop-blur-md transition hover:border-[#E8C56E] hover:bg-white/20"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/30 bg-white/10 px-6 py-3.5 text-sm font-bold text-white backdrop-blur-md transition hover:border-[#E8C56E] hover:bg-white/20 sm:w-auto"
               >
                 <span>Glezol E-Store</span>
                 <ArrowUpRight className="h-4 w-4 text-[#E8C56E]" />

@@ -24,6 +24,8 @@ html {
   scroll-behavior: smooth;
   background-color: #ffffff;
   color: #0b1f4b;
+  overflow-x: hidden;
+  max-width: 100%;
 }
 
 body {
@@ -31,6 +33,7 @@ body {
   color: #0b1f4b;
   font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
   overflow-x: hidden;
+  max-width: 100%;
 }
 
 .font-display {

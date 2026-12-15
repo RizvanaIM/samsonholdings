@@ -360,11 +360,11 @@ export default function ContactSection({
               </div>
             )}
 
-            <div className="mt-6 flex flex-wrap items-center gap-3">
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
               <button
                 type="submit"
                 disabled={status === "submitting"}
-                className="inline-flex items-center gap-2 rounded-full bg-[#0B1F4B] px-7 py-3.5 text-sm font-bold text-white shadow-md ring-1 ring-[#C89B3C] transition hover:bg-[#133273] disabled:opacity-60"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#0B1F4B] px-7 py-3.5 text-sm font-bold text-white shadow-md ring-1 ring-[#C89B3C] transition hover:bg-[#133273] disabled:opacity-60 sm:w-auto"
               >
                 <Send className="h-4 w-4 text-[#E8C56E]" />
                 <span>
@@ -374,7 +374,7 @@ export default function ContactSection({
 
               <a
                 href={mailtoHref}
-                className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-5 py-3.5 text-xs font-bold text-[#0B1F4B] transition hover:border-[#C89B3C]"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-slate-300 bg-white px-5 py-3.5 text-xs font-bold text-[#0B1F4B] transition hover:border-[#C89B3C] sm:w-auto"
               >
                 <Mail className="h-4 w-4 text-[#C89B3C]" />
                 <span>Open in Email App</span>

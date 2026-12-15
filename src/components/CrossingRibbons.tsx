@@ -46,28 +46,28 @@ export default function CrossingRibbons() {
     <div
       ref={sectionRef}
       aria-hidden="true"
-      className="relative z-20 -my-4 overflow-hidden py-12 select-none sm:py-16"
+      className="relative z-20 -my-2 max-w-full overflow-hidden py-8 select-none sm:-my-4 sm:py-14"
     >
-      {/* Ribbon 1: Deep Navy with Gold Typography (+2.6deg tilt) */}
+      {/* Ribbon 1: Deep Navy with Gold Typography */}
       <div
-        className="w-[140vw] -ml-[20vw] bg-[#0B1F4B] py-3.5 text-[#E8C56E] shadow-lg ring-1 ring-[#C89B3C]/60"
-        style={{ transform: "rotate(2.4deg)" }}
+        className="-mx-8 w-[calc(100%+4rem)] bg-[#0B1F4B] py-2.5 text-[#E8C56E] shadow-lg ring-1 ring-[#C89B3C]/60 sm:py-3.5"
+        style={{ transform: "rotate(2deg)" }}
       >
         <div
-          className="flex whitespace-nowrap font-mono text-xs font-extrabold tracking-[0.22em] uppercase will-change-transform sm:text-sm"
+          className="flex whitespace-nowrap font-mono text-[10px] font-extrabold tracking-[0.18em] uppercase will-change-transform sm:text-sm sm:tracking-[0.22em]"
           style={{ transform: `translate3d(${shiftLeft}px, 0, 0)` }}
         >
           <span>{RIBBON_ONE.repeat(5)}</span>
         </div>
       </div>
 
-      {/* Ribbon 2: Metallic Gold with Deep Navy Typography (-2.8deg tilt) */}
+      {/* Ribbon 2: Metallic Gold with Deep Navy Typography */}
       <div
-        className="-mt-4 w-[140vw] -ml-[20vw] bg-gradient-to-r from-[#C89B3C] via-[#E8C56E] to-[#C89B3C] py-3.5 text-[#0B1F4B] shadow-xl"
-        style={{ transform: "rotate(-2.8deg)" }}
+        className="-mx-8 -mt-3 w-[calc(100%+4rem)] bg-gradient-to-r from-[#C89B3C] via-[#E8C56E] to-[#C89B3C] py-2.5 text-[#0B1F4B] shadow-xl sm:-mt-4 sm:py-3.5"
+        style={{ transform: "rotate(-2.2deg)" }}
       >
         <div
-          className="flex whitespace-nowrap font-mono text-xs font-extrabold tracking-[0.22em] uppercase will-change-transform sm:text-sm"
+          className="flex whitespace-nowrap font-mono text-[10px] font-extrabold tracking-[0.18em] uppercase will-change-transform sm:text-sm sm:tracking-[0.22em]"
           style={{ transform: `translate3d(${shiftRight}px, 0, 0)` }}
         >
           <span>{RIBBON_TWO.repeat(5)}</span>

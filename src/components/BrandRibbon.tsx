@@ -113,8 +113,8 @@ export default function BrandRibbon() {
           {BRAND_LOGOS.map((brand, idx) => (
             <div
               key={`drag-${brand.id}`}
-              className={`w-60 shrink-0 rounded-2xl border border-[#0B1F4B]/12 bg-white p-5 shadow-md transition hover:border-[#C89B3C] ${
-                idx % 2 === 1 ? "translate-y-3" : "-translate-y-1"
+              className={`w-48 shrink-0 rounded-2xl border border-[#0B1F4B]/12 bg-white p-4 shadow-md transition hover:border-[#C89B3C] sm:w-60 sm:p-5 ${
+                idx % 2 === 1 ? "translate-y-2 sm:translate-y-3" : "-translate-y-1"
               }`}
             >
               <div className="flex h-20 items-center justify-center rounded-xl bg-slate-50 p-3">
