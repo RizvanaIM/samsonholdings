@@ -327,8 +327,8 @@ export default function ContactSection({
                       {s.title}
                     </option>
                   ))}
-                  <option value="General / Import Partnership">
-                    General / Import Partnership
+                  <option value="General / Business Partnership">
+                    General / Business Partnership
                   </option>
                 </select>
               </div>

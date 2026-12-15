@@ -293,7 +293,7 @@ export default function Navbar({
                   onClick={() => setMenuOpen(false)}
                   className="font-display text-3xl font-extrabold tracking-tight text-white transition hover:translate-x-3 hover:text-[#E8C56E] sm:text-5xl"
                 >
-                  03. OUR 5 SECTORS
+                  03. OUR 3 SECTORS
                 </Link>
                 <Link
                   href="/#why-us"
@@ -318,10 +318,9 @@ export default function Navbar({
                 About Samson Holdings
               </p>
               <p className="mt-3 text-sm leading-relaxed text-slate-200">
-                Founded in the mid-1990s in Mawanella in offset and large-format
-                fabric printing, Samson Holdings (Pvt) Ltd. manufactures and
-                imports essential products across Paint, Glezol Detergents,
-                Printing Chemicals, Screen Printing, and Digital Solutions.
+                Established in the mid-1990s in Mawanella, Samson Holdings (Pvt)
+                Ltd. delivers dependable quality across three core sectors:
+                Glezol Detergents, Paint &amp; Coatings, and Samson IT.
               </p>
 
               <div className="mt-6 space-y-2.5 border-t border-white/15 pt-5 text-xs text-slate-200">

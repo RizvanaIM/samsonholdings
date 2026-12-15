@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Samson Holdings (Pvt) Ltd. | Manufacturing & Importing — Sri Lanka",
+  title: "Samson Holdings (Pvt) Ltd. | Glezol, Paint & Coatings & Samson IT",
   description:
     "Samson Holdings (Pvt) Ltd. in Mawanella, Kegalle District. Sri Lankan provider of Glezol Detergents, Paint & Coatings, and Samson IT.",
 };

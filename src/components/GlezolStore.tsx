@@ -21,7 +21,6 @@ import {
   Phone,
 } from "lucide-react";
 import InteractiveBackground from "./InteractiveBackground";
-import ScrollProductParallax from "./ScrollProductParallax";
 import CrossingRibbons from "./CrossingRibbons";
 import AnimatedMascot from "./AnimatedMascot";
 import Navbar from "./Navbar";
@@ -229,7 +228,6 @@ export default function GlezolStore() {
   return (
     <div className="relative min-h-screen overflow-x-hidden bg-white text-[#0B1F4B]">
       <InteractiveBackground variant="glezol" />
-      <ScrollProductParallax />
       <Navbar
         mode="glezol"
         cartCount={totalBagCount}

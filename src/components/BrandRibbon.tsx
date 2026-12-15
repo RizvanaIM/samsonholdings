@@ -4,11 +4,9 @@ import { useRef, useState } from "react";
 import { BRAND_LOGOS } from "@/data/siteConfig";
 
 const TICKER_WORDS = [
-  "PAINT & COATINGS",
   "GLEZOL DETERGENTS",
-  "PRINTING CHEMICALS",
-  "SCREEN PRINTING",
-  "DIGITAL SOLUTIONS",
+  "PAINT & COATINGS",
+  "SAMSON IT",
   "ESTABLISHED MID-1990s",
   "MAWANELLA • SRI LANKA",
 ];
